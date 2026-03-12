@@ -1,0 +1,62 @@
+/* Minimal styles to match the HTML structure. You can expand or replace with your original CSS. */
+:root{
+  --bg: #ffffff;
+  --muted:#6b7280;
+  --accent:#4f46e5;
+  --container:1100px;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+body{margin:0;color:#111;background:var(--bg);line-height:1.4}
+.container{max-width:var(--container);margin:0 auto;padding:0 20px}
+.header{background:linear-gradient(180deg,rgba(79,70,229,0.06),transparent);position:sticky;top:0;z-index:40}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand-badge{background:#eef2ff;padding:6px 8px;border-radius:6px;font-weight:700}
+.brand-title{font-weight:600}
+.nav-links{display:flex;gap:16px;align-items:center}
+.nav-toggle{display:none;background:none;border:0;padding:8px}
+.hamb{width:22px;height:2px;background:#111;display:block;position:relative}
+.hamb:after,.hamb:before{content:'';position:absolute;left:0;right:0;height:2px;background:#111}
+.hamb:before{top:-6px}.hamb:after{top:6px}
+.btn{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none;border:0;cursor:pointer}
+.btn-primary{background:var(--accent);color:white}
+.btn-secondary{background:#fff;border:1px solid #ddd}
+.btn-small{padding:6px 10px;font-size:0.9rem}
+.hero{padding:48px 0}
+.hero-content{padding:40px 0}
+.badge-outline{display:inline-block;padding:6px 10px;border:1px dashed #ddd;border-radius:999px;margin-bottom:12px}
+h1{font-size:2rem;margin:12px 0}
+.text-accent{color:var(--accent)}
+.lead{color:var(--muted);max-width:60%}
+.hero-actions{margin:20px 0;display:flex;gap:12px}
+.hero-metrics{display:flex;gap:12px;margin-top:24px;align-items:center}
+.metric-item{display:flex;flex-direction:column}
+.metric-value{font-weight:700;font-size:1.1rem}
+.section{padding:48px 0}
+.bg-alt{background:#f9fafb}
+.section-header h2{margin:0 0 6px 0}
+.grid-3,.grid-2{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.muted{color:var(--muted)}
+.list-check{padding-left:18px}
+.chart-placeholder{min-height:160px;display:flex;align-items:center;justify-content:center}
+.stats-banner{display:flex;gap:12px;margin-top:20px}
+.stat-box{background:white;padding:14px;border-radius:8px;text-align:center;flex:1}
+.stat-number{display:block;font-weight:700;font-size:1.2rem}
+.filter-bar{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.input-search{padding:8px 12px;border-radius:8px;border:1px solid #e5e7eb}
+.filter-chips .chip{padding:6px 10px;border-radius:999px;border:1px solid #e5e7eb;background:white}
+.footer{padding:24px 0;margin-top:24px}
+.footer-content{display:flex;justify-content:space-between;align-items:center}
+.to-top{position:fixed;right:20px;bottom:20px;padding:8px 10px;border-radius:8px;display:none}
+@media(max-width:900px){
+    .grid-3{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
+    .lead{max-width:100%}
+    .nav-toggle{display:block}
+    .nav-links{position:absolute;right:20px;top:64px;background:white;padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(2,6,23,0.08);display:none;flex-direction:column}
+    .nav-links.show{display:flex}
+}

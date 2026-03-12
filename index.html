@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ODS 5 — Mulheres na Tecnologia</title>
+    <meta name="description" content="Site educativo sobre ODS 5 com dados, histórias e caminhos para incentivar mulheres na pesquisa e tecnologia." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- Components will be loaded here -->
+    <div id="headerPlaceholder"></div>
+    <main id="conteudo" role="main"></main>
+    <div id="footerPlaceholder"></div>
+
+    <button class="to-top" id="toTop" aria-label="Voltar ao topo">↑</button>
+
+    <script src="./script.js"></script>
+    <script>
+    // Load components into the page
+    const components = {
+        header: './components/header.html',
+        hero: './components/hero.html',
+        objetivos: './components/objetivos.html',
+        dados: './components/dados.html',
+        historias: './components/historias.html',
+        grupos: './components/grupos.html',
+        acao: './components/acao.html',
+        footer: './components/footer.html'
+    };
+
+    async function loadComponent(path, container) {
+        try {
+            const res = await fetch(path);
+            if (!res.ok) throw new Error(path + ' not found');
+            const html = await res.text();
+            document.querySelector(container).innerHTML = html;
+        } catch (err) {
+            console.error('Erro carregando componente', path, err);
+        }
+    }
+
+    (async () => {
+        await loadComponent(components.header, '#headerPlaceholder');
+        // Insert the main sections inside #conteudo in the desired order
+        await loadComponent(components.hero, '#conteudo');
+        await loadComponent(components.objetivos, '#conteudo .hero + *'); // fallback, will append below
+        // Simpler: append the other sections directly after hero
+        const main = document.getElementById('conteudo');
+        const pages = ['dados','historias','grupos','acao'];
+        for (const p of pages) {
+            const div = document.createElement('div');
+            div.innerHTML = await (await fetch(components[p])).text();
+            // append each section node children
+            while (div.firstChild) main.appendChild(div.firstChild);
+        }
+        await loadComponent(components.footer, '#footerPlaceholder');
+    })();
+    </script>
+</body>
+</html>
